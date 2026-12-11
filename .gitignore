@@ -1,0 +1,7 @@
+.venv/
+.env
+CLAUDE.md
+__pycache__/
+*.pyc
+outputs_dev/
+.DS_Store
