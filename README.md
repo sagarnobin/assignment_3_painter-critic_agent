@@ -17,17 +17,6 @@ improves the picture in the next round.
 | How to run | Section 2 below |
 | Observations on the images | Section 6 below |
 
-Where each grading criterion is covered:
-
-| Criterion | Where to look |
-| --- | --- |
-| Agent architecture | `PAINTER_INSTRUCTION`, `CRITIC_INSTRUCTION` and `build_root_agent` in [agents.py](agents.py) |
-| Multimodal critic | `attach_canvas_image` in [agents.py](agents.py) sends the real image to both agents |
-| Iterative improvement | The round images, and Section 6 |
-| Image generation and tools | The 8 tools at the end of [canvas.py](canvas.py); `save_round_image` in [agents.py](agents.py) |
-| ADK framework usage | `LoopAgent` in [agents.py](agents.py); one `runner.run_async` call in [main.py](main.py) |
-| Documentation and reproducibility | This file |
-
 ## 2. How to run
 
 **You need:** Python 3.11 or newer (tested with 3.12 on Windows 11), a Lehmus API key, and the
@@ -74,7 +63,7 @@ LEHMUS_API_KEY=your-key-here
 
 On macOS or Linux, use `.venv/bin/python` in steps 5 and 6.
 
-A full run takes about 75 seconds per round, so roughly 15 to 40 minutes. It ends when the Critic
+A full run usually takes about 10 to 40 minutes. It ends when the Critic
 calls `exit_loop` or after 30 rounds. Every full run creates a **new** folder (`outputs/output_N`
 with the next free number), so the submitted results are never overwritten. The pictures differ
 a little each time because the model's answers vary.
@@ -120,7 +109,7 @@ Both agents also get this target list:
 ```
 
 We chose the generator–critic pattern because drawing is hard to get right in one attempt but
-easy to judge once it can be seen. Separate roles also keep the model from grading its own work
+easy to judge once it can be seen. Separate roles also keep the model from judging its own work
 in the same step.
 
 - **Rounds:** ADK's `LoopAgent` runs the Painter and then the Critic each round. `main.py` calls
